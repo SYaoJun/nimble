@@ -15,6 +15,7 @@
  */
 #include <tsl/robin_map.h>
 #include <bit>
+#include <random>
 
 #include "common/init/light.h"
 #include "folly/Benchmark.h"
@@ -152,8 +153,8 @@ int main(int argc, char** argv) {
     uniqueData[i] = i;
   }
 
-  std::random_shuffle(repeatingData.begin(), repeatingData.end());
-  std::random_shuffle(uniqueData.begin(), uniqueData.end());
+  std::shuffle(repeatingData.begin(), repeatingData.end(), std::mt19937{std::random_device{}()});
+  std::shuffle(uniqueData.begin(), uniqueData.end(), std::mt19937{std::random_device{}()});
 
   folly::runBenchmarks();
   return 0;

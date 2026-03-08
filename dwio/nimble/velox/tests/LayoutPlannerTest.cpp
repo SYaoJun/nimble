@@ -15,6 +15,7 @@
  */
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
+#include <random>
 
 #include "dwio/nimble/velox/LayoutPlanner.h"
 #include "dwio/nimble/velox/tests/SchemaUtils.h"
@@ -118,7 +119,7 @@ void testStreamLayout(
     nimble::DefaultLayoutPlanner& planner,
     std::vector<nimble::Stream>&& streams,
     std::vector<std::string>&& expected) {
-  std::random_shuffle(streams.begin(), streams.end());
+  std::shuffle(streams.begin(), streams.end(), std::mt19937{std::random_device{}()});
 
   ASSERT_EQ(expected.size(), streams.size());
   streams = planner.getLayout(std::move(streams));
@@ -146,7 +147,7 @@ void testStreamLayout(
     }
   }
 
-  std::random_shuffle(streamSubset.begin(), streamSubset.end());
+  std::shuffle(streamSubset.begin(), streamSubset.end(), std::mt19937{std::random_device{}()});
 
   ASSERT_EQ(expectedSubset.size(), streamSubset.size());
   streamSubset = planner.getLayout(std::move(streamSubset));

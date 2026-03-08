@@ -128,6 +128,7 @@ void NimbleException::finalizeMessage() const {
   }
 
   if (LIKELY(!exceptionFrames_.empty())) {
+#if FOLLY_HAVE_ELF && FOLLY_HAVE_DWARF
     std::vector<folly::symbolizer::SymbolizedFrame> symbolizedFrames;
     symbolizedFrames.resize(exceptionFrames_.size());
 
@@ -144,6 +145,7 @@ void NimbleException::finalizeMessage() const {
 
     finalizedMessage_ += "\nStack Trace:\n";
     finalizedMessage_ += printer.str();
+#endif // FOLLY_HAVE_ELF && FOLLY_HAVE_DWARF
   }
 }
 

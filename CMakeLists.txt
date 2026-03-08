@@ -115,7 +115,11 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${SCRIPT_CXX_FLAGS}")
 message("FINAL CMAKE_CXX_FLAGS=${CMAKE_CXX_FLAGS}")
 
 add_compile_options(-ffunction-sections -fdata-sections)
-add_link_options(-Wl,--gc-sections)
+if(APPLE)
+  add_link_options(-Wl,-dead_strip)
+else()
+  add_link_options(-Wl,--gc-sections)
+endif()
 
 include(CTest) # include after project() but before add_subdirectory()
 
@@ -148,7 +152,7 @@ velox_resolve_dependency(glog)
 velox_set_source(gflags)
 velox_resolve_dependency(gflags COMPONENTS shared)
 
-set(BOOST_INCLUDE_LIBRARIES algorithm context filesystem program_options)
+set(BOOST_INCLUDE_LIBRARIES algorithm atomic context date_time filesystem program_options regex system thread)
 
 velox_set_source(Boost)
 velox_resolve_dependency(Boost 1.77.0 COMPONENTS ${BOOST_INCLUDE_LIBRARIES})
@@ -158,6 +162,10 @@ velox_resolve_dependency(folly)
 
 velox_set_source(absl)
 velox_resolve_dependency(absl)
+
+velox_set_source(Protobuf)
+velox_resolve_dependency(Protobuf 3.21.7 REQUIRED)
+include_directories(${Protobuf_INCLUDE_DIRS})
 
 # Use xxhash and xsimd from Velox for now.
 include_directories(.)

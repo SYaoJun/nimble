@@ -16,6 +16,7 @@
 #include "dwio/nimble/encodings/NullableEncoding.h"
 #include <glog/logging.h>
 #include <gtest/gtest.h>
+#include <random>
 #include <span>
 #include "dwio/nimble/common/Buffer.h"
 #include "dwio/nimble/common/Types.h"
@@ -86,7 +87,7 @@ class NullableEncodingTest : public ::testing::Test {
     for (uint32_t i = 0; i < dataSize; ++i) {
       nulls[i] = true;
     }
-    std::random_shuffle(nulls.begin(), nulls.end());
+    std::shuffle(nulls.begin(), nulls.end(), std::mt19937{std::random_device{}()});
     return nulls;
   }
 

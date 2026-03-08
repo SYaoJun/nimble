@@ -15,6 +15,7 @@
  */
 #include <gtest/gtest.h>
 #include <algorithm>
+#include <random>
 #include <limits>
 #include <string_view>
 #include <type_traits>
@@ -181,7 +182,7 @@ TYPED_TEST(StatisticsBoolTests, Create) {
   EXPECT_EQ(std::max(trueCount, falseCount), statistics.maxRepeat());
   EXPECT_EQ(2, statistics.consecutiveRepeatCount());
 
-  std::random_shuffle(data.get(), data.get() + trueCount + falseCount);
+  std::shuffle(data.get(), data.get() + trueCount + falseCount, std::mt19937{std::random_device{}()});
 
   statistics =
       T::create(std::span<const bool>(data.get(), trueCount + falseCount));
@@ -231,7 +232,7 @@ void verifyString(
         currentRepeat--);
   }
 
-  std::random_shuffle(data.begin(), data.end());
+  std::shuffle(data.begin(), data.end(), std::mt19937{std::random_device{}()});
 
   statistics = genStatisticsType(data);
 
@@ -290,7 +291,7 @@ TYPED_TEST(StatisticsStringTests, Create) {
         currentRepeat--);
   }
 
-  std::random_shuffle(data.begin(), data.end());
+  std::shuffle(data.begin(), data.end(), std::mt19937{std::random_device{}()});
 
   statistics =
       nimble::Statistics<std::string_view, std::string>::create({data});

@@ -6035,7 +6035,7 @@ TEST_P(VeloxReaderTest, vectorVectorResetWithBufferReuse) {
     velox::test::VectorMaker vectorMaker{leafPool_.get()};
     std::vector<facebook::velox::VectorPtr> vectors{
         vectorMaker.rowVector({
-            vectorMaker.flatVector<long>(
+            vectorMaker.flatVector<int64_t>(
                 1000,
                 [](auto row) { return row; },
                 [](auto row) { return row % 3 == 0; }),
@@ -6079,7 +6079,7 @@ TEST_P(VeloxReaderTest, vectorVectorResetWithBufferReuse) {
     velox::test::VectorMaker vectorMaker{leafPool_.get()};
     std::vector<facebook::velox::VectorPtr> vectors{
         vectorMaker.rowVector({
-            vectorMaker.arrayVector<long>(
+            vectorMaker.arrayVector<int64_t>(
                 1000,
                 [](auto row) { return row; },
                 [](auto index) { return index; },
@@ -6146,7 +6146,7 @@ TEST_P(VeloxReaderTest, vectorVectorResetWithBufferReuse) {
     velox::test::VectorMaker vectorMaker{leafPool_.get()};
     std::vector<facebook::velox::VectorPtr> vectors{
         vectorMaker.rowVector({
-            vectorMaker.mapVector<long, long>(
+            vectorMaker.mapVector<int64_t, int64_t>(
                 1000,
                 [](auto row) { return row; },
                 [](auto index) { return index; },
@@ -6215,7 +6215,7 @@ TEST_P(VeloxReaderTest, vectorVectorResetWithBufferReuse) {
     std::vector<facebook::velox::VectorPtr> vectors{
         vectorMaker.rowVector({
             vectorMaker.rowVector({
-                vectorMaker.flatVector<long>(
+                vectorMaker.flatVector<int64_t>(
                     1000,
                     [](auto row) { return row; },
                     [](auto row) { return row % 3 == 0; }),
